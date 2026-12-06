@@ -133,6 +133,20 @@ func play_card_effect(position: Vector2, color: Color = Color(0.9, 0.73, 0.4)):
 	_visual(position, "ring", color, 60, 0.36)
 	_visual(position, "impact", Color(color, 0.7), 38, 0.25)
 
+func play_mana_charge_effect(position: Vector2, color: Color):
+	_visual(position, "ring", color, 38, 0.48)
+	_visual(position, "ring", Color(0.78, 0.94, 1.0, 0.8), 22, 0.34, 0.04)
+	var label = _label("+1 MANA", 20, Color(0.82, 0.94, 1.0))
+	label.size = Vector2(160, 34)
+	label.position = position + Vector2(-80, -22)
+	label.modulate.a = 0.0
+	_own(label)
+	var tween = create_tween()
+	tween.tween_property(label, "modulate:a", 1.0, 0.1)
+	tween.parallel().tween_property(label, "position:y", label.position.y - 36.0, 0.52).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "modulate:a", 0.0, 0.22)
+	tween.tween_callback(_finish.bind(label))
+
 func create_attack_trail(start_pos: Vector2, end_pos: Vector2, color: Color = HIT_COLOR):
 	var trail = Visual.new()
 	trail.kind = "trail"
