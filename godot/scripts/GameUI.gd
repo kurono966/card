@@ -40,6 +40,7 @@ var button_tweens = {}
 @onready var popup_desc = $CardPopup/VBox/Description
 @onready var popup_flavor = $CardPopup/VBox/Flavor
 @onready var mana_zone_button = $ManaZoneContainer/VBox/ManaZoneButton
+@onready var mana_zone_container = $ManaZoneContainer
 @onready var graveyard_button = $GraveyardContainer/GraveyardButton
 @onready var zone_viewer = $ZoneViewer
 @onready var zone_viewer_grid = $ZoneViewer/VBox/Scroll/Grid
@@ -52,6 +53,8 @@ var your_turn_blink_tween = null
 var game_events = [] # Array of event strings for logging
 var previous_phase = -1 # Track phase changes for logging
 var previous_turn_player = -1 # Track turn changes for logging
+var previous_mana_cards: Dictionary = {}
+var mana_state_initialized = false
 
 # Effect targeting state
 var is_targeting_effect = false
@@ -232,6 +235,7 @@ func update_ui():
 	var p = GameManager.players.get(my_id)
 	if not p: return
 	var opp = GameManager.players.get(_get_opponent_id())
+	_update_mana_arrivals()
 
 	your_life.text = "LIFE: " + str(p.life)
 	your_mana.text = "MANA: " + str(p.current_mana) + "/" + str(p.max_mana)
@@ -872,6 +876,29 @@ func _animate_card_arrival(card_ui: Control):
 	var tween = card_ui.create_tween().set_parallel(true)
 	tween.tween_property(card_ui, "modulate:a", 1.0, 0.12)
 	tween.tween_property(card_ui.main_panel, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func _update_mana_arrivals():
+	var current_mana_cards: Dictionary = {}
+	for player_id in GameManager.players:
+		var player_data = GameManager.players[player_id]
+		var card_ids: Array[String] = []
+		for card in player_data.get("mana_cards", []):
+			var instance_id = card.get("instance_id", "")
+			if instance_id.is_empty(): continue
+			card_ids.append(instance_id)
+			if mana_state_initialized and not previous_mana_cards.get(player_id, []).has(instance_id):
+				_play_mana_arrival_effect(int(player_id))
+		current_mana_cards[player_id] = card_ids
+	previous_mana_cards = current_mana_cards
+	mana_state_initialized = true
+
+func _play_mana_arrival_effect(player_id: int):
+	AudioManager.play("mana")
+	if not effect_manager: return
+	var is_mine = player_id == multiplayer.get_unique_id()
+	var position = mana_zone_container.get_global_rect().get_center() if is_mine else opponent_mana.get_global_rect().get_center()
+	var color = Color(0.36, 0.78, 1.0) if is_mine else Color(1.0, 0.58, 0.42)
+	effect_manager.play_mana_charge_effect(position, color)
 
 func _card_zone(card: Dictionary) -> String:
 	var instance_id = card.get("instance_id", "")
