@@ -1,7 +1,7 @@
 extends Node
 
 # --- Configuration ---
-const SIGNALING_URL = "wss://celebrated-flexibility-production-246b.up.railway.app"
+const SIGNALING_URL = "wss://neocard-server-1.onrender.com"
 # For local testing, we can omit STUN or use it. Let's keep it but ensure polling.
 const STUN_SERVER = "stun:stun.l.google.com:19302"
 
