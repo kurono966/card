@@ -196,10 +196,8 @@ func _handle_rtc_signal(signal_data):
 		if err != OK:
 			_fail("対戦相手の接続情報を適用できません (%s)" % error_string(err))
 			return
-		if type == "offer":
-			print("[WebRTC] Creating answer...")
-			if peer_connection.create_answer() != OK:
-				_fail("P2P 接続の応答を作成できません")
+		# set_remote_description("offer", ...) emits session_description_created
+		# with the generated answer. Godot 4 has no create_answer() method.
 	elif signal_data.get("type") == "ice":
 		if signal_data.has_all(["mid", "index", "sdp"]):
 			peer_connection.add_ice_candidate(signal_data["mid"], signal_data["index"], signal_data["sdp"])
