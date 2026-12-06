@@ -114,11 +114,22 @@ const allCards = [
     name: "火炎放射器",
     manaCost: 3,
     imageUrl: "/IMG_11.jpg",
-    effect: "Deal 2 damage to opponent creature",
-    description: "プレイ時、相手のクリーチャー1体に2ダメージを与える。",
+    effect: "Deal 2 damage to opponent creature or player",
+    description: "プレイ時、相手のクリーチャー1体または相手プレイヤーに2ダメージを与える。",
     attack: 2,
     defense: 2,
     abilities: [],
+  },
+  {
+    id: "card_051",
+    name: "バクダンサー",
+    manaCost: 2,
+    imageUrl: "/bakudansa.png",
+    effect: null,
+    description: "このエンティティがエンティティにダメージを与えた時、与えられたエンティティは破壊され、このエンティティも破壊される。",
+    attack: 2,
+    defense: 1,
+    abilities: ["suicideAttack"],
   }
 ];
 

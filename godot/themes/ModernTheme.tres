@@ -1,0 +1,35 @@
+[gd_resource type="Theme" load_steps=6 format=3 uid="uid://b8k3mam2n1o4"]
+
+[ext_resource type="StyleBox" uid="uid://dad4e0f1g2h3" path="res://themes/panel_style.tres" id="1_panel"]
+[ext_resource type="StyleBox" uid="uid://d0e1f2g3h4i5" path="res://themes/button_style.tres" id="2_button"]
+[ext_resource type="StyleBox" uid="uid://e1f2g3h4i5j6" path="res://themes/button_hover_style.tres" id="3_hover"]
+[ext_resource type="StyleBox" uid="uid://f2g3h4i5j6k7" path="res://themes/button_pressed_style.tres" id="4_pressed"]
+[ext_resource type="FontFile" uid="uid://c37o34l7hkk4q" path="res://assets/fonts/NotoSansJP.otf" id="6_font"]
+
+[resource]
+default_font = ExtResource("6_font")
+Button/colors/font_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_color_disabled = Color(0.5, 0.5, 0.5, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 0.3)
+Button/colors/font_pressed_color = Color(0.9, 0.9, 0.9, 1)
+Button/constants/h_separation = 10
+Button/font_sizes/font_size = 16
+Button/styles/disabled = null
+Button/styles/hover = ExtResource("3_hover")
+Button/styles/normal = ExtResource("2_button")
+Button/styles/pressed = ExtResource("4_pressed")
+Control/colors/font_color = Color(0.95, 0.95, 0.95, 1)
+Label/colors/font_color = Color(0.95, 0.95, 0.95, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 0.2)
+Label/font_sizes/bold_font_size = 18
+Label/font_sizes/font_size = 14
+Label/font_sizes/large_font_size = 20
+Label/font_sizes/normal_font_size = 14
+Label/font_sizes/subtitle_font_size = 18
+Label/font_sizes/title_font_size = 24
+LineEdit/colors/font_color = Color(0.95, 0.95, 0.95, 1)
+LineEdit/colors/font_placeholder_color = Color(0.6, 0.6, 0.6, 1)
+LineEdit/font_sizes/font_size = 14
+Panel/styles/panel = ExtResource("1_panel")
+PanelContainer/styles/panel = ExtResource("1_panel")

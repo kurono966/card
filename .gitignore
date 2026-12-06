@@ -5,6 +5,18 @@ npm-debug.log
 # React
 client/build
 
+# Godot editor cache and generated web export
+godot/.godot/
+godot/build/
+godot/export_templates/
+
+# Local backups and previous project snapshots
+/godot-old/
+/godot (2).zip
+/godot (3).zip
+/godot (6).zip
+/server.zip
+
 # Heroku
 .env
 

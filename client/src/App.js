@@ -1,62 +1,55 @@
 import React, { useEffect, useState, useRef } from 'react';
-import io from 'socket.io-client';
-import { DndProvider, useDrop } from 'react-dnd';
-import { HTML5Backend } from 'react-dnd-html5-backend';
+import { useDrop } from 'react-dnd';
 
 import Card from './components/Card';
 import Deck from './components/Deck';
 import CardDetail from './components/CardDetail';
 import Graveyard from './components/Graveyard';
-import Menu from './components/Menu'; // Menuコンポーネントをインポート
+import Menu from './components/Menu';
 
 import styles from './App.module.css';
 
 // Determine the server URL based on the current environment
 const isLocalDevelopment = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-const serverUrl = isLocalDevelopment 
-  ? 'http://localhost:3001' 
-  : 'https://neocard-server.onrender.com';
+const serverUrl = isLocalDevelopment
+  ? 'ws://localhost:3001'
+  : 'wss://neocard-server-1.onrender.com';
 
 console.log(`Connecting to ${isLocalDevelopment ? 'local' : 'remote'} server:`, serverUrl);
 
-// Initialize socket with autoConnect set to false
-const socket = io(serverUrl, {
-  reconnection: true,
-  reconnectionAttempts: 10,
-  reconnectionDelay: 1000,
-  reconnectionDelayMax: 10000,
-  timeout: 20000,
-  withCredentials: true,
-  // Try both transports
-  transports: ['polling', 'websocket'],
-  // Don't connect automatically - we'll connect manually after setting up handlers
-  autoConnect: false,
-  // Add query parameters for debugging
-  query: {
-    clientType: 'web',
-    version: '1.0.0'
+// WebSocket connection
+let ws = null;
+let reconnectAttempts = 0;
+const MAX_RECONNECT_ATTEMPTS = 10;
+
+function connectWebSocket() {
+  if (ws && (ws.readyState === WebSocket.CONNECTING || ws.readyState === WebSocket.OPEN)) {
+    return;
   }
-});
 
-// Add detailed logging for all events
-const events = [
-  'connect',
-  'connect_error',
-  'connect_timeout',
-  'reconnect',
-  'reconnect_attempt',
-  'reconnecting',
-  'reconnect_error',
-  'reconnect_failed',
-  'disconnect',
-  'error'
-];
+  ws = new WebSocket(serverUrl);
 
-events.forEach(event => {
-  socket.on(event, (data) => {
-    console.log(`[Socket.io] ${event}`, data || '');
-  });
-});
+  ws.onopen = () => {
+    console.log('[WebSocket] Connected');
+    reconnectAttempts = 0;
+  };
+
+  ws.onerror = (error) => {
+    console.error('[WebSocket] Error:', error);
+  };
+
+  ws.onclose = () => {
+    console.log('[WebSocket] Disconnected');
+    if (reconnectAttempts < MAX_RECONNECT_ATTEMPTS) {
+      reconnectAttempts++;
+      console.log(`[WebSocket] Reconnecting... (${reconnectAttempts}/${MAX_RECONNECT_ATTEMPTS})`);
+      setTimeout(connectWebSocket, 1000 * reconnectAttempts);
+    }
+  };
+}
+
+// Initialize WebSocket connection
+connectWebSocket();
 
 
 
@@ -68,84 +61,53 @@ const App = () => {
   const [gameStarted, setGameStarted] = useState(false);
   const [gameMode, setGameMode] = useState(null); // 'online' or 'solo'
   const [message, setMessage] = useState('Neocardにようこそ！');
-  const [socketConnected, setSocketConnected] = useState(false);
+  const [wsConnected, setWsConnected] = useState(false);
 
+  // WebSocket message handler
   useEffect(() => {
-    // Set up event listeners when component mounts
-    const handleConnect = () => {
-      console.log('✅ Connected to server with ID:', socket.id);
-      console.log('Transport:', socket.io.engine.transport.name);
-      setMessage('接続されました。ゲームを開始します...');
-      setSocketConnected(true);
+    if (!ws) return;
+
+    const handleMessage = (event) => {
+      const data = JSON.parse(event.data);
+      console.log('[WebSocket] Received:', data);
+
+      switch (data.type) {
+        case 'match_found':
+          console.log('[WebSocket] Match found:', data);
+          setMessage('マッチングが成功しました！ゲームを開始します...');
+          setGameStarted(true);
+          break;
+      }
     };
 
-    const handleConnectError = (error) => {
-      console.error('❌ Connection failed:', error.message);
-      console.log('Socket details:', {
-        connected: socket.connected,
-        disconnected: socket.disconnected,
-        id: socket.id
-      });
-      setMessage('接続に失敗しました。後でもう一度お試しください。');
-    };
+    ws.addEventListener('message', handleMessage);
 
-    // Add event listeners
-    socket.on('connect', handleConnect);
-    socket.on('connect_error', handleConnectError);
-
-    // Clean up event listeners on component unmount
     return () => {
-      socket.off('connect', handleConnect);
-      socket.off('connect_error', handleConnectError);
+      ws.removeEventListener('message', handleMessage);
     };
   }, []);
-  
+
   // Start game functions
   const startOnlineGame = () => {
     console.log('Starting online game...');
     setGameMode('online');
     setMessage('サーバーに接続中...');
-    
-    socket.connect();
-    
-    const connectionTimeout = setTimeout(() => {
-      if (!socket.connected) {
-        setMessage('サーバーに接続できませんでした。後でもう一度お試しください。');
-        setGameMode(null);
-      }
-    }, 10000);
 
-    socket.once('connect', () => {
-      clearTimeout(connectionTimeout);
-      setSocketConnected(true);
-      socket.emit('start_online_game'); // ★ オンライン対戦をリクエスト
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify({ type: 'join_matchmaking' }));
       setGameStarted(true);
-      // メッセージはサーバーからの応答で設定されるのを待つ
-    });
+    } else {
+      setMessage('サーバーに接続できませんでした。後でもう一度お試しください。');
+      setGameMode(null);
+    }
   };
 
   const startSoloGame = () => {
     console.log('Starting solo game...');
     setGameMode('solo');
-    setMessage('サーバーに接続し、ソロモードを準備中...');
-    
-    socket.connect();
-
-    const connectionTimeout = setTimeout(() => {
-      if (!socket.connected) {
-        setMessage('サーバーに接続できませんでした。後でもう一度お試しください。');
-        setGameMode(null);
-      }
-    }, 10000);
-
-    socket.once('connect', () => {
-      clearTimeout(connectionTimeout);
-      setSocketConnected(true);
-      console.log('Emitting start_solo_game');
-      socket.emit('start_solo_game'); // ★ AI対戦をリクエスト
-      setGameStarted(true);
-      setMessage('ソロモードでゲームを開始します');
-    });
+    setMessage('ソロモードでゲームを開始します');
+    setGameStarted(true);
+    // ソロモードはローカルで処理
   };
   const [playerHand, setPlayerHand] = useState([]); // Handles your hand of cards // Handles your hand of cards
   const [opponentHand, setOpponentHand] = useState([]);
@@ -190,106 +152,13 @@ const App = () => {
     isYourTurnRef.current = isYourTurn;
   }, [isYourTurn]);
 
-  useEffect(() => {
-    socket.on('connect', () => {
-      setMessage('Connected to server!');
-      socket.emit('request_game_state');
-    });
-
-    socket.on('disconnect', () => {
-      setMessage('Disconnected from server.');
-    });
-
-    socket.on('connect_error', (error) => {
-      console.error('Socket connection error:', error);
-      setMessage(`Connection error: ${error.message}. Retrying...`);
-    });
-
-    socket.on('game_state', (state) => {
-      console.log('[App.js] Received game state:', state);
-      setPlayerHand(state.yourHand || []);
-      setPlayerDeckSize(state.yourDeckSize);
-      setYourPlayedCards(state.yourPlayedCards || []);
-      setYourManaZone(state.yourManaZone || []);
-      setYourMaxMana(state.yourMaxMana);
-      setYourCurrentMana(state.yourCurrentMana);
-      setYourLife(state.yourLife);
-
-      setOpponentPlayedCards(state.opponentPlayedCards || []);
-      setOpponentManaZone(state.opponentManaZone || []);
-      setOpponentDeckSize(state.opponentDeckSize);
-      setOpponentMaxMana(state.opponentMaxMana);
-      setOpponentCurrentMana(state.opponentCurrentMana);
-      setOpponentLife(state.opponentLife);
-
-      // Update graveyards if they exist in the state
-      if (state.yourGraveyard) {
-        setPlayerGraveyard(state.yourGraveyard);
-      }
-      if (state.opponentGraveyard) {
-        setOpponentGraveyard(state.opponentGraveyard);
-      }
-
-      setIsYourTurn(state.isYourTurn);
-      setCurrentPhase(state.currentPhase);
-      setAttackingCreatures(state.attackingCreatures || []);
-      setBlockingAssignments(state.blockingAssignments || {});
-
-      // Reset selections on phase change
-      if (state.currentPhase !== currentPhase) {
-        setSelectedAttackers(new Map());
-        setSelectedBlocker(null);
-        setSelectedTarget(null);
-      }
-    });
-
-    socket.on('effect_triggered', (message) => {
-      setEffectMessage(message);
-      setTimeout(() => setEffectMessage(null), 3000);
-    });
-
-    // New listener for effect targeting
-    socket.on('request_target_for_effect', ({ type, amount, sourceCardId, message }) => {
-      console.log('[App.js] Received request_target_for_effect:', { type, amount, sourceCardId, message });
-      setIsTargetingEffect(true);
-      isTargetingEffectRef.current = true; // Update ref immediately
-      setEffectSourceCardId(sourceCardId);
-      setEffectMessageForTarget(message);
-      setEffectTypeForTarget(type);
-      setEffectAmountForTarget(amount);
-      console.log('[App.js] isTargetingEffect set to true.', isTargetingEffectRef.current);
-      // Optionally, highlight potential targets here if needed
-    });
-
-    return () => {
-      socket.off('connect');
-      socket.off('disconnect');
-      socket.off('connect_error');
-      socket.off('game_state');
-      socket.off('effect_triggered');
-      socket.off('request_target_for_effect'); // Clean up new listener
-    };
-  }, []); // Add empty dependency array and closing bracket
+  // ゲームロジックはクライアント側で実装する必要があります
+  // 現在はマッチングのみ実装
 
   const handleNextPhase = () => {
-    // 自分のターンかどうかで処理を分岐
-    if (isYourTurnRef.current) {
-      // アタック宣言フェイズでは、攻撃者を宣言してからフェーズを進める
-      if (currentPhase === 'declare_attackers') {
-        const attackerIds = Array.from(selectedAttackers.keys());
-        socket.emit('declare_attackers', attackerIds);
-        socket.emit('next_phase'); // サーバーにフェーズ進行を要求
-      } else if (currentPhase !== 'declare_blockers') {
-        // ブロック宣言フェイズ以外なら、単純にフェーズを進める
-        socket.emit('next_phase');
-      }
-    } else {
-      // 相手のターンで、ブロック宣言フェイズの場合のみ、ブロック情報を送ってからフェーズを進める
-      if (currentPhase === 'declare_blockers') {
-        socket.emit('declare_blockers', blockingAssignments);
-        socket.emit('next_phase');
-      }
-    }
+    // ゲームロジックはクライアント側で実装する必要があります
+    // 現在は未実装
+    console.log('handleNextPhase called - game logic not yet implemented');
   };
 
   const handleCardAction = (card, actionType) => {
@@ -317,107 +186,42 @@ const App = () => {
         setYourManaZone(prev => prev.filter(c => c.id !== card.id));
       }
     } else if (actionType === 'click') {
-      // --- Effect Targeting Logic ---
-      if (isTargetingEffectRef.current) {
-        console.log('[App.js] Targeting effect active. Card clicked:', card);
-        // Only allow targeting opponent's played creatures
-        const targetCreature = opponentPlayedCards.find(c => c.id === card.id);
-        if (targetCreature) {
-          console.log('[App.js] Valid target selected:', targetCreature);
-          console.log('[App.js] Emitting resolve_effect_target with:', {
-            sourceCardId: effectSourceCardId,
-            targetCardId: card.id,
-            effectType: effectTypeForTarget,
-            amount: effectAmountForTarget,
-          });
-          socket.emit('resolve_effect_target', {
-            sourceCardId: effectSourceCardId,
-            targetCardId: card.id,
-            effectType: effectTypeForTarget,
-            amount: effectAmountForTarget,
-          });
-          setIsTargetingEffect(false);
-          isTargetingEffectRef.current = false; // Update ref immediately
-          setEffectSourceCardId(null);
-          setEffectMessageForTarget(null);
-        } else {
-          console.log('Invalid target for effect: Not an opponent creature.', card);
-        }
-        return; // Prevent other click actions while targeting
-      }
-
-      // --- Attack Phase Logic ---
-      if (isYourTurn && currentPhase === 'declare_attackers') {
-        const myCard = yourPlayedCards.find(c => c.id === card.id);
-        console.log('Card clicked to attack: ', myCard);
-        if (myCard && !myCard.isTapped && myCard.canAttack) {
-          const newSelectedAttackers = new Map(selectedAttackers);
-          if (newSelectedAttackers.has(card.id)) {
-            newSelectedAttackers.delete(card.id);
-          } else {
-            newSelectedAttackers.set(card.id, card);
-          }
-          setSelectedAttackers(newSelectedAttackers);
-        }
-      }
-
-      // --- Block Phase Logic ---
-      if (!isYourTurn && currentPhase === 'declare_blockers') {
-        const opponentAttacker = opponentPlayedCards.find(c => c.id === card.id && attackingCreatures.some(a => a.attackerId === c.id));
-        const myBlocker = yourPlayedCards.find(c => c.id === card.id && !c.isTapped);
-
-        if (opponentAttacker) {
-          setSelectedTarget(card.id);
-          setTempSelectedBlocker(null); // 攻撃対象を選択したら仮ブロッカー選択をリセット
-        } else if (myBlocker) {
-          // 既に攻撃対象が選択されている場合のみ、ブロッカーを仮選択
-          if (selectedTarget) {
-            setTempSelectedBlocker(card.id);
-          }
-        }
-
-        // 攻撃対象と仮選択されたブロッカーの両方が存在する場合にブロックを確定
-        if (selectedTarget && tempSelectedBlocker) {
-          const newAssignments = { ...blockingAssignments };
-          if (!newAssignments[selectedTarget]) {
-            newAssignments[selectedTarget] = [];
-          }
-          if (!newAssignments[selectedTarget].includes(tempSelectedBlocker)) {
-            newAssignments[selectedTarget].push(tempSelectedBlocker);
-          }
-          setBlockingAssignments(newAssignments);
-          socket.emit('declare_blockers', newAssignments); // Send updates immediately
-          setSelectedTarget(null);
-          setTempSelectedBlocker(null); // ブロック割り当て後、仮選択をリセット
-        }
-      }
+      // ゲームロジックはクライアント側で実装する必要があります
+      // 現在は未実装
+      console.log('Card clicked - game logic not yet implemented');
     }
   };
 
   const [{ isOverYourMana }, dropYourMana] = useDrop(() => ({
     accept: ItemTypes.CARD,
-    drop: (item) => socket.emit('play_card', item.id, 'mana'),
+    drop: (item) => {
+      // ゲームロジックはクライアント側で実装する必要があります
+      console.log('Card dropped to mana - game logic not yet implemented');
+    },
     collect: (monitor) => ({ isOverYourMana: !!monitor.isOver() }),
   }));
 
   const [{ isOverYourField }, dropYourField] = useDrop(() => ({
     accept: ItemTypes.CARD,
-    drop: (item) => socket.emit('play_card', item.id, 'field'),
+    drop: (item) => {
+      // ゲームロジックはクライアント側で実装する必要があります
+      console.log('Card dropped to field - game logic not yet implemented');
+    },
     collect: (monitor) => ({ isOverYourField: !!monitor.isOver() }),
   }));
 
   // Render menu if game hasn't started
   if (!gameStarted) {
     return (
-      <Menu 
-        onStartOnlineGame={startOnlineGame} 
-        onStartSoloGame={startSoloGame} 
+      <Menu
+        onStartOnlineGame={startOnlineGame}
+        onStartSoloGame={startSoloGame}
       />
     );
   }
 
   return (
-    <DndProvider backend={HTML5Backend}>
+    <>
       <div className={styles.appContainer}>
         {gameMode === 'online' && (
           <div className={styles.connectionStatus}>
@@ -544,7 +348,7 @@ const App = () => {
                 className={styles.endTurnButton}
                 disabled={!isYourTurn && currentPhase !== 'declare_blockers' || isYourTurn && currentPhase === 'declare_blockers'}>
                 {currentPhase === 'declare_attackers' ? 'Declare Attack' :
-                 (currentPhase === 'declare_blockers' && !isYourTurn) ? 'Confirm Blocks' : 'Next Phase'}
+                  (currentPhase === 'declare_blockers' && !isYourTurn) ? 'Confirm Blocks' : 'Next Phase'}
               </button>
             </div>
           </div>
@@ -571,7 +375,7 @@ const App = () => {
           {effectMessageForTarget}
         </div>
       )}
-    </DndProvider>
+    </>
   );
 };
 

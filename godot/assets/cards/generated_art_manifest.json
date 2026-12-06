@@ -1,0 +1,119 @@
+{
+  "generator": "Built-in image_gen tool",
+  "created": "2026-10-24",
+  "scope": "Godot active card catalog: missing and broken artwork only",
+  "cards": [
+    {
+      "id": "card_005",
+      "file": "mystic_owl.png",
+      "name": "神秘のフクロウ",
+      "subject": "An ancient mystical owl spreading broad feathered wings above a moonlit forest, luminous sapphire eyes, silver and indigo feathers, subtle floating motes of arcane knowledge shaped as light rather than writing; majestic wise presence.",
+      "prompt": "Use case: stylized-concept. Asset: original full-bleed square fantasy trading-card illustration for Neocard, a Japanese fantasy card game. Detailed polished digital painting, dramatic lighting, richly textured materials, painterly realism with refined Japanese fantasy illustration sensibility. Strong single focal silhouette, medium close framing, central subject clearly readable in a tiny portrait crop: keep essential details in middle 65 percent of square; atmospheric secondary background, balanced contrast. One finished illustration only, not a sheet or multiple panels. No text, letters, numbers, logos, borders, card frame, UI, watermark. Opaque full background. Subject: An ancient mystical owl spreading broad feathered wings above a moonlit forest, luminous sapphire eyes, silver and indigo feathers, subtle floating motes of arcane knowledge shaped as light rather than writing; majestic wise presence.",
+      "source": "C:\\Users\\krnm3\\.codex\\generated_images\\01a16c79-5c64-7cc3-9540-6753cf0a0b2f\\exec-4f3bbb9c-fb91-4590-94cd-19d1685f085a.png",
+      "installed_path": "res://assets/cards/mystic_owl.png"
+    },
+    {
+      "id": "card_007",
+      "file": "water_serpent.png",
+      "name": "水の蛇",
+      "subject": "A powerful serpentine water spirit rising in a graceful coil from a flowing river; translucent turquoise scales and frothing white water wrapping its body; calm menacing head as the central focal point, dark mossy river rocks and mist.",
+      "prompt": "Use case: stylized-concept. Asset: original full-bleed square fantasy trading-card illustration for Neocard, a Japanese fantasy card game. Detailed polished digital painting, dramatic lighting, richly textured materials, painterly realism with refined Japanese fantasy illustration sensibility. Strong single focal silhouette, medium close framing, central subject clearly readable in a tiny portrait crop: keep essential details in middle 65 percent of square; atmospheric secondary background, balanced contrast. One finished illustration only, not a sheet or multiple panels. No text, letters, numbers, logos, borders, card frame, UI, watermark. Opaque full background. Subject: A powerful serpentine water spirit rising in a graceful coil from a flowing river; translucent turquoise scales and frothing white water wrapping its body; calm menacing head as the central focal point, dark mossy river rocks and mist.",
+      "source": "C:\\Users\\krnm3\\.codex\\generated_images\\01a16c79-5c64-7cc3-9540-6753cf0a0b2f\\exec-9a3cfc05-d9a1-4dff-8c91-551b108219de.png",
+      "installed_path": "res://assets/cards/water_serpent.png",
+      "image_focus_y": 0.36
+    },
+    {
+      "id": "card_008",
+      "file": "thunder_dragon.png",
+      "name": "雷竜",
+      "subject": "An imposing storm dragon diving through thunderclouds with spread leathery wings; blue-violet lightning tracing dark metallic scales and horns, bright stormlit face and claws; dynamic diagonal attack, monumental strength.",
+      "prompt": "Use case: stylized-concept. Asset: original full-bleed square fantasy trading-card illustration for Neocard, a Japanese fantasy card game. Detailed polished digital painting, dramatic lighting, richly textured materials, painterly realism with refined Japanese fantasy illustration sensibility. Strong single focal silhouette, medium close framing, central subject clearly readable in a tiny portrait crop: keep essential details in middle 65 percent of square; atmospheric secondary background, balanced contrast. One finished illustration only, not a sheet or multiple panels. No text, letters, numbers, logos, borders, card frame, UI, watermark. Opaque full background. Subject: An imposing storm dragon diving through thunderclouds with spread leathery wings; blue-violet lightning tracing dark metallic scales and horns, bright stormlit face and claws; dynamic diagonal attack, monumental strength.",
+      "source": "C:\\Users\\krnm3\\.codex\\generated_images\\01a16c79-5c64-7cc3-9540-6753cf0a0b2f\\exec-0ef503ee-8da5-4c0f-bce1-bf4efbee5c55.png",
+      "installed_path": "res://assets/cards/thunder_dragon.png"
+    },
+    {
+      "id": "card_009",
+      "file": "ancient_guardian.png",
+      "name": "古の守護者",
+      "subject": "An ancient massive stone-and-bronze guardian standing before the overgrown gate of a long-fallen civilization. Mossy armored humanoid with turquoise light in its eyes and cracks, holding a weathered tower shield; towering stoic protector framed by ruined pillars.",
+      "prompt": "Use case: stylized-concept. Asset: original full-bleed square fantasy trading-card illustration for Neocard, a Japanese fantasy card game. Detailed polished digital painting, dramatic lighting, richly textured materials, painterly realism with refined Japanese fantasy illustration sensibility. Strong single focal silhouette, medium close framing, central subject clearly readable in a tiny portrait crop: keep essential details in middle 65 percent of square; atmospheric secondary background, balanced contrast. One finished illustration only, not a sheet or multiple panels. No text, letters, numbers, logos, borders, card frame, UI, watermark. Opaque full background. Subject: An ancient massive stone-and-bronze guardian standing before the overgrown gate of a long-fallen civilization. Mossy armored humanoid with turquoise light in its eyes and cracks, holding a weathered tower shield; towering stoic protector framed by ruined pillars.",
+      "source": "C:\\Users\\krnm3\\.codex\\generated_images\\01a16c79-5c64-7cc3-9540-6753cf0a0b2f\\exec-17a85400-1ca0-4ee6-91bc-72d2ea0e05ff.png",
+      "installed_path": "res://assets/cards/ancient_guardian.png",
+      "image_focus_y": 0.28
+    },
+    {
+      "id": "card_016",
+      "file": "silent_slash.png",
+      "name": "さ行",
+      "subject": "An armored shadow swordsman's single silent blade stroke in a dark battlefield, the foreground silver blade and bright narrow white-blue slash intersecting a shadowy armored enemy, binding arcs of cold energy halting the target; restrained movement, razor-sharp tension. No gore.",
+      "prompt": "Use case: stylized-concept. Asset: original full-bleed square fantasy trading-card illustration for Neocard, a Japanese fantasy card game. Detailed polished digital painting, dramatic lighting, richly textured materials, painterly realism with refined Japanese fantasy illustration sensibility. Strong single focal silhouette, medium close framing, central subject clearly readable in a tiny portrait crop: keep essential details in middle 65 percent of square; atmospheric secondary background, balanced contrast. One finished illustration only, not a sheet or multiple panels. No text, letters, numbers, logos, borders, card frame, UI, watermark. Opaque full background. Subject: An armored shadow swordsman's single silent blade stroke in a dark battlefield, the foreground silver blade and bright narrow white-blue slash intersecting a shadowy armored enemy, binding arcs of cold energy halting the target; restrained movement, razor-sharp tension. No gore.",
+      "source": "C:\\Users\\krnm3\\.codex\\generated_images\\01a16c79-5c64-7cc3-9540-6753cf0a0b2f\\exec-0b315cb4-962a-433d-8fc7-f38e24d017f5.png",
+      "installed_path": "res://assets/cards/silent_slash.png"
+    },
+    {
+      "id": "card_017",
+      "file": "battlefield_flash.png",
+      "name": "一閃",
+      "subject": "A single immense horizontal crescent of silver-gold sword light sweeping across a dark battlefield, one distant warrior silhouette at the origin and several small hostile armored silhouettes caught in the luminous wave; dramatic wide gesture composed centrally within a square, thunderous instantaneous force. No gore.",
+      "prompt": "Use case: stylized-concept. Asset: original full-bleed square fantasy trading-card illustration for Neocard, a Japanese fantasy card game. Detailed polished digital painting, dramatic lighting, richly textured materials, painterly realism with refined Japanese fantasy illustration sensibility. Strong single focal silhouette, medium close framing, central subject clearly readable in a tiny portrait crop: keep essential details in middle 65 percent of square; atmospheric secondary background, balanced contrast. One finished illustration only, not a sheet or multiple panels. No text, letters, numbers, logos, borders, card frame, UI, watermark. Opaque full background. Subject: A single immense horizontal crescent of silver-gold sword light sweeping across a dark battlefield, one distant warrior silhouette at the origin and several small hostile armored silhouettes caught in the luminous wave; dramatic wide gesture composed centrally within a square, thunderous instantaneous force. No gore.",
+      "source": "C:\\Users\\krnm3\\.codex\\generated_images\\01a16c79-5c64-7cc3-9540-6753cf0a0b2f\\exec-b09f6369-533d-4827-8103-8eeae7f1a208.png",
+      "installed_path": "res://assets/cards/battlefield_flash.png"
+    },
+    {
+      "id": "card_021",
+      "file": "lifedrain_vampire.png",
+      "name": "吸鬼",
+      "subject": "An elegant adult female vampire in dark crimson and black ornate armor, composed enigmatic smile, pale skin and subtle fangs, one hand drawing curling ruby life-energy wisps toward her heart; moonlit gothic ruins, dangerous regal presence. Fully clothed, no blood or gore.",
+      "prompt": "Use case: stylized-concept. Asset: original full-bleed square fantasy trading-card illustration for Neocard, a Japanese fantasy card game. Detailed polished digital painting, dramatic lighting, richly textured materials, painterly realism with refined Japanese fantasy illustration sensibility. Strong single focal silhouette, medium close framing, central subject clearly readable in a tiny portrait crop: keep essential details in middle 65 percent of square; atmospheric secondary background, balanced contrast. One finished illustration only, not a sheet or multiple panels. No text, letters, numbers, logos, borders, card frame, UI, watermark. Opaque full background. Subject: An elegant adult female vampire in dark crimson and black ornate armor, composed enigmatic smile, pale skin and subtle fangs, one hand drawing curling ruby life-energy wisps toward her heart; moonlit gothic ruins, dangerous regal presence. Fully clothed, no blood or gore.",
+      "source": "C:\\Users\\krnm3\\.codex\\generated_images\\01a16c79-5c64-7cc3-9540-6753cf0a0b2f\\exec-9b5d20d7-604d-4f39-a1f4-b001d9cc5e77.png",
+      "installed_path": "res://assets/cards/lifedrain_vampire.png",
+      "image_focus_y": 0.28
+    },
+    {
+      "id": "card_022",
+      "file": "euphoria.png",
+      "name": "ユーフォリア",
+      "subject": "A radiant enchanted lotus-shaped mana crystal glowing with intoxicating honey-gold light, seductive delicate luminous petals surrounding its jewel-like core, dark violet poisonous-looking vapor coiling underneath; beautiful and ominous magical gift in a mysterious dark sanctuary.",
+      "prompt": "Use case: stylized-concept. Asset: original full-bleed square fantasy trading-card illustration for Neocard, a Japanese fantasy card game. Detailed polished digital painting, dramatic lighting, richly textured materials, painterly realism with refined Japanese fantasy illustration sensibility. Strong single focal silhouette, medium close framing, central subject clearly readable in a tiny portrait crop: keep essential details in middle 65 percent of square; atmospheric secondary background, balanced contrast. One finished illustration only, not a sheet or multiple panels. No text, letters, numbers, logos, borders, card frame, UI, watermark. Opaque full background. Subject: A radiant enchanted lotus-shaped mana crystal glowing with intoxicating honey-gold light, seductive delicate luminous petals surrounding its jewel-like core, dark violet poisonous-looking vapor coiling underneath; beautiful and ominous magical gift in a mysterious dark sanctuary.",
+      "source": "C:\\Users\\krnm3\\.codex\\generated_images\\01a16c79-5c64-7cc3-9540-6753cf0a0b2f\\exec-cae49c40-2dd4-4493-bad8-bea9a8c863c9.png",
+      "installed_path": "res://assets/cards/euphoria.png"
+    },
+    {
+      "id": "card_046",
+      "file": "rallying_command.png",
+      "name": "勇気の号令",
+      "subject": "A resolute armored commander raising a sword and a wind-torn banner toward warm dawn, a compact group of allied armored warriors rallying behind; golden courage energy uniting their silhouettes, stirring hopeful battlefield atmosphere; central commander dominant, no emblems or writing.",
+      "prompt": "Use case: stylized-concept. Asset: original full-bleed square fantasy trading-card illustration for Neocard, a Japanese fantasy card game. Detailed polished digital painting, dramatic lighting, richly textured materials, painterly realism with refined Japanese fantasy illustration sensibility. Strong single focal silhouette, medium close framing, central subject clearly readable in a tiny portrait crop: keep essential details in middle 65 percent of square; atmospheric secondary background, balanced contrast. One finished illustration only, not a sheet or multiple panels. No text, letters, numbers, logos, borders, card frame, UI, watermark. Opaque full background. Subject: A resolute armored commander raising a sword and a wind-torn banner toward warm dawn, a compact group of allied armored warriors rallying behind; golden courage energy uniting their silhouettes, stirring hopeful battlefield atmosphere; central commander dominant, no emblems or writing.",
+      "source": "C:\\Users\\krnm3\\.codex\\generated_images\\01a16c79-5c64-7cc3-9540-6753cf0a0b2f\\exec-06a6568f-9ac0-4f88-b0aa-9caac3bdbf3a.png",
+      "installed_path": "res://assets/cards/rallying_command.png"
+    },
+    {
+      "id": "card_054",
+      "file": "berserker.png",
+      "name": "狂戦士",
+      "subject": "A battle-worn adult berserker in battered iron armor roaring with determination and charging with a heavy axe; fiery orange energy igniting through cracks in armor, dust and sparks, low dramatic angle, pain transformed into strength. Non-graphic, no gore.",
+      "prompt": "Use case: stylized-concept. Asset: original full-bleed square fantasy trading-card illustration for Neocard, a Japanese fantasy card game. Detailed polished digital painting, dramatic lighting, richly textured materials, painterly realism with refined Japanese fantasy illustration sensibility. Strong single focal silhouette, medium close framing, central subject clearly readable in a tiny portrait crop: keep essential details in middle 65 percent of square; atmospheric secondary background, balanced contrast. One finished illustration only, not a sheet or multiple panels. No text, letters, numbers, logos, borders, card frame, UI, watermark. Opaque full background. Subject: A battle-worn adult berserker in battered iron armor roaring with determination and charging with a heavy axe; fiery orange energy igniting through cracks in armor, dust and sparks, low dramatic angle, pain transformed into strength. Non-graphic, no gore.",
+      "source": "C:\\Users\\krnm3\\.codex\\generated_images\\01a16c79-5c64-7cc3-9540-6753cf0a0b2f\\exec-b3d04a96-917e-4e17-8453-57471bd8d5f3.png",
+      "installed_path": "res://assets/cards/berserker.png",
+      "image_focus_y": 0.34
+    },
+    {
+      "id": "card_055",
+      "file": "mind_corruption.png",
+      "name": "精神汚染",
+      "subject": "An adult hooded mage's head and upper torso in three-quarter view, spectral violet and sickly teal smoke unraveling from their temple into dissolving translucent memory shards; a gloved hand clutching the hood, surreal dark arcane background, unsettling psychological fantasy, no gore or writing.",
+      "prompt": "Use case: stylized-concept. Asset: original full-bleed square fantasy trading-card illustration for Neocard, a Japanese fantasy card game. Detailed polished digital painting, dramatic lighting, richly textured materials, painterly realism with refined Japanese fantasy illustration sensibility. Strong single focal silhouette, medium close framing, central subject clearly readable in a tiny portrait crop: keep essential details in middle 65 percent of square; atmospheric secondary background, balanced contrast. One finished illustration only, not a sheet or multiple panels. No text, letters, numbers, logos, borders, card frame, UI, watermark. Opaque full background. Subject: An adult hooded mage's head and upper torso in three-quarter view, spectral violet and sickly teal smoke unraveling from their temple into dissolving translucent memory shards; a gloved hand clutching the hood, surreal dark arcane background, unsettling psychological fantasy, no gore or writing.",
+      "source": "C:\\Users\\krnm3\\.codex\\generated_images\\01a16c79-5c64-7cc3-9540-6753cf0a0b2f\\exec-34982f4c-396c-4ba2-8153-71db628e9fc3.png",
+      "installed_path": "res://assets/cards/mind_corruption.png"
+    },
+    {
+      "id": "card_056",
+      "file": "suicide_hornet.png",
+      "name": "特攻蜂",
+      "subject": "A huge fierce fantasy hornet diving toward the viewer, sharp golden-black segmented carapace, translucent veined wings, glowing amber eyes and pointed stinger, a blazing trail of amber sparks communicating a final desperate charge, dark blurred forest backdrop, insect anatomically coherent six legs, no gore.",
+      "prompt": "Use case: stylized-concept. Asset: original full-bleed square fantasy trading-card illustration for Neocard, a Japanese fantasy card game. Detailed polished digital painting, dramatic lighting, richly textured materials, painterly realism with refined Japanese fantasy illustration sensibility. Strong single focal silhouette, medium close framing, central subject clearly readable in a tiny portrait crop: keep essential details in middle 65 percent of square; atmospheric secondary background, balanced contrast. One finished illustration only, not a sheet or multiple panels. No text, letters, numbers, logos, borders, card frame, UI, watermark. Opaque full background. Subject: A huge fierce fantasy hornet diving toward the viewer, sharp golden-black segmented carapace, translucent veined wings, glowing amber eyes and pointed stinger, a blazing trail of amber sparks communicating a final desperate charge, dark blurred forest backdrop, insect anatomically coherent six legs, no gore.",
+      "source": "C:\\Users\\krnm3\\.codex\\generated_images\\01a16c79-5c64-7cc3-9540-6753cf0a0b2f\\exec-6c2cd7e9-677e-4f16-a418-76249b67a8fe.png",
+      "installed_path": "res://assets/cards/suicide_hornet.png"
+    }
+  ]
+}

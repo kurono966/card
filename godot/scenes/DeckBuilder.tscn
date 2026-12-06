@@ -1,0 +1,188 @@
+[gd_scene load_steps=2 format=3 uid="uid://bydfq343vicyi"]
+
+[ext_resource type="Script" uid="uid://bb56uy6wm4xhe" path="res://scripts/DeckBuilderUI.gd" id="1_script"]
+
+[node name="DeckBuilder" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0784314, 0.0901961, 0.101961, 1)
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="Panel" parent="Layout"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="Layout/Header"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="BackButton" type="Button" parent="Layout/Header/HBox"]
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+size_flags_vertical = 4
+text = "BACK"
+
+[node name="Title" type="Label" parent="Layout/Header/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "DECK BUILDER"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Layout/Header/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.470588, 0.741176, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "CARDS: 0 / 40"
+
+[node name="SaveButton" type="Button" parent="Layout/Header/HBox"]
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.4, 1, 0.4, 1)
+text = "SAVE DECK"
+
+[node name="DeckNameInput" type="LineEdit" parent="Layout/Header/HBox"]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+size_flags_vertical = 4
+placeholder_text = "Deck Name"
+
+[node name="DeckSelector" type="OptionButton" parent="Layout/Header/HBox"]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ResetButton" type="Button" parent="Layout/Header/HBox"]
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.4, 0.4, 1)
+text = "RESET"
+
+[node name="DeleteButton" type="Button" parent="Layout/Header/HBox"]
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
+text = "DELETE"
+
+[node name="MainContent" type="HSplitContainer" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+split_offset = 500
+
+[node name="CollectionScroll" type="ScrollContainer" parent="Layout/MainContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Layout/MainContent/CollectionScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="SectionTitle" type="Label" parent="Layout/MainContent/CollectionScroll/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+text = "  ALL CARDS"
+
+[node name="Grid" type="GridContainer" parent="Layout/MainContent/CollectionScroll/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 15
+columns = 5
+
+[node name="DeckArea" type="VBoxContainer" parent="Layout/MainContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SectionTitle" type="Label" parent="Layout/MainContent/DeckArea"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+text = "  MY DECK"
+vertical_alignment = 2
+
+[node name="DeckScroll" type="ScrollContainer" parent="Layout/MainContent/DeckArea"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Grid" type="GridContainer" parent="Layout/MainContent/DeckArea/DeckScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="CardPopup" type="PanelContainer" parent="."]
+visible = false
+z_index = 100
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 0
+offset_right = 440.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="CardPopup"]
+layout_mode = 2
+
+[node name="Image" type="TextureRect" parent="CardPopup/VBox"]
+custom_minimum_size = Vector2(0, 320)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="CardPopup/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Card Name"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="CardPopup/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "ATK: 0 / DEF: 0"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="CardPopup/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.945098, 0.458824, 1)
+theme_override_font_sizes/font_size = 22
+text = "Effect text here..."
+autowrap_mode = 3
+
+[node name="Flavor" type="Label" parent="CardPopup/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 18
+text = "Flavor text here..."
+autowrap_mode = 3

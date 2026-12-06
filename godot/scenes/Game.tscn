@@ -1,0 +1,431 @@
+[gd_scene load_steps=7 format=3 uid="uid://cx6q8q8q8q8q8"]
+
+[ext_resource type="Script" uid="uid://ldfkqbnawqtm" path="res://scripts/GameUI.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cadfx4xgscqwa" path="res://scripts/DropZone.gd" id="2_script"]
+[ext_resource type="Theme" uid="uid://b8k3mam2n1o4" path="res://themes/ModernTheme.tres" id="3_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_OpponentHeader"]
+bg_color = Color(0.08, 0.03, 0.03, 0.85)
+border_width_bottom = 2
+border_color = Color(0.8, 0.2, 0.2, 0.4)
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_YourFooter"]
+bg_color = Color(0.03, 0.05, 0.09, 0.85)
+border_width_top = 2
+border_color = Color(0.2, 0.5, 0.8, 0.5)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_LogText"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.02, 0.03, 0.05, 0.75)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12, 0.22, 0.32, 0.4)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.06, 1)
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="OpponentArea" type="VBoxContainer" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.6
+
+[node name="StatusHeader" type="Panel" parent="Layout/OpponentArea"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_OpponentHeader")
+
+[node name="HBox" type="HBoxContainer" parent="Layout/OpponentArea/StatusHeader"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Life" type="Label" parent="Layout/OpponentArea/StatusHeader/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.419608, 0.419608, 1)
+theme_override_font_sizes/font_size = 28
+text = "LIFE: 20"
+
+[node name="Mana" type="Label" parent="Layout/OpponentArea/StatusHeader/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.470588, 0.741176, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "MANA: 0/0"
+
+[node name="Hand" type="Label" parent="Layout/OpponentArea/StatusHeader/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "HAND: 0"
+
+[node name="Buttons" type="HBoxContainer" parent="Layout/OpponentArea/StatusHeader/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ViewMana" type="Button" parent="Layout/OpponentArea/StatusHeader/HBox/Buttons"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+text = "OPP MANA"
+
+[node name="ViewGY" type="Button" parent="Layout/OpponentArea/StatusHeader/HBox/Buttons"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+text = "OPP GY"
+
+[node name="Board" type="HBoxContainer" parent="Layout/OpponentArea"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Layout"]
+layout_mode = 2
+
+[node name="YourArea" type="VBoxContainer" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.4
+theme_override_constants/separation = 0
+
+[node name="Board" type="HBoxContainer" parent="Layout/YourArea"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.8
+alignment = 1
+script = ExtResource("2_script")
+
+[node name="BG" type="ColorRect" parent="Layout/YourArea/Board"]
+show_behind_parent = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+color = Color(1, 1, 1, 0.02)
+
+[node name="StatusFooter" type="Panel" parent="Layout/YourArea"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_YourFooter")
+
+[node name="HBox" type="HBoxContainer" parent="Layout/YourArea/StatusFooter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Life" type="Label" parent="Layout/YourArea/StatusFooter/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.392157, 1, 0.392157, 1)
+theme_override_font_sizes/font_size = 36
+text = "LIFE: 20"
+
+[node name="Mana" type="Label" parent="Layout/YourArea/StatusFooter/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.392157, 0.784314, 1, 1)
+theme_override_font_sizes/font_size = 36
+text = "MANA: 0/0"
+
+[node name="PhaseInfo" type="VBoxContainer" parent="Layout/YourArea/StatusFooter/HBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="Phase" type="Label" parent="Layout/YourArea/StatusFooter/HBox/PhaseInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "MAIN PHASE 1"
+horizontal_alignment = 1
+
+[node name="TurnOwner" type="Label" parent="Layout/YourArea/StatusFooter/HBox/PhaseInfo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "YOUR TURN"
+horizontal_alignment = 1
+
+[node name="HandScroll" type="ScrollContainer" parent="Layout/YourArea"]
+custom_minimum_size = Vector2(0, 260)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.2
+horizontal_scroll_mode = 2
+
+[node name="Hand" type="HBoxContainer" parent="Layout/YourArea/HandScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="BlockingLines" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GraveyardContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -300.0
+offset_right = 120.0
+offset_bottom = -260.0
+grow_vertical = 0
+
+[node name="GraveyardButton" type="Button" parent="GraveyardContainer"]
+layout_mode = 2
+text = "YOUR GY"
+
+[node name="ManaZoneContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(180, 200)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 40.0
+offset_right = -20.0
+offset_bottom = 240.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("2_script")
+zone_type = "mana"
+
+[node name="VBox" type="VBoxContainer" parent="ManaZoneContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="ManaZoneContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.470588, 0.741176, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "MANA ZONE"
+horizontal_alignment = 1
+
+[node name="ManaZoneButton" type="Button" parent="ManaZoneContainer/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_vertical = 10
+text = "VIEW MANA"
+
+[node name="ZoneViewer" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -250.0
+offset_right = 400.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="ZoneViewer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="ZoneViewer/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Zone Contents"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="ZoneViewer/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Grid" type="HBoxContainer" parent="ZoneViewer/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Close" type="Button" parent="ZoneViewer/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "CLOSE"
+
+[node name="Actions" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -40.0
+offset_right = -20.0
+offset_bottom = 40.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="NextPhase" type="Button" parent="Actions"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "NEXT PHASE"
+
+[node name="Reconnect" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -50.0
+offset_right = -20.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 16
+text = "RECONNECT"
+
+[node name="LogPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = -196.0
+offset_right = 311.0
+offset_bottom = -16.0
+grow_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="LogPanel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="LogPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Game Logs"
+horizontal_alignment = 1
+
+[node name="LogText" type="TextEdit" parent="LogPanel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_readonly_color = Color(0.35, 0.85, 0.95, 1)
+theme_override_colors/font_color = Color(0.35, 0.85, 0.95, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_LogText")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_LogText")
+editable = false
+wrap_mode = 2
+
+[node name="CardPopup" type="PanelContainer" parent="."]
+visible = false
+z_index = 100
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 0
+offset_right = 440.0
+offset_bottom = 44.0
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="CardPopup"]
+layout_mode = 2
+
+[node name="Image" type="TextureRect" parent="CardPopup/VBox"]
+custom_minimum_size = Vector2(0, 320)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="CardPopup/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Card Name"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="CardPopup/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "ATK: 0 / DEF: 0"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="CardPopup/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.945098, 0.458824, 1)
+theme_override_font_sizes/font_size = 22
+text = "Effect text here..."
+autowrap_mode = 3
+
+[node name="Flavor" type="Label" parent="CardPopup/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 18
+text = "Flavor text here..."
+autowrap_mode = 3
+
+[node name="PlayedCardNotification" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -240.0
+offset_top = 80.0
+offset_right = -20.0
+offset_bottom = 600.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[connection signal="pressed" from="Actions/NextPhase" to="." method="_on_next_phase_pressed"]

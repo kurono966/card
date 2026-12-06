@@ -1,0 +1,70 @@
+name: Publish Godot Web game
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "godot/**"
+      - ".github/workflows/publish-godot-web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.6.3 and Web export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="4.6.3"
+          base="https://github.com/godotengine/godot/releases/download/${version}-stable"
+          curl --fail --location --retry 3 "$base/Godot_v${version}-stable_linux.x86_64.zip" -o /tmp/godot.zip
+          curl --fail --location --retry 3 "$base/Godot_v${version}-stable_export_templates.tpz" -o /tmp/templates.tpz
+          unzip -q /tmp/godot.zip -d /tmp/godot-bin
+          sudo install -m 0755 /tmp/godot-bin/Godot_v${version}-stable_linux.x86_64 /usr/local/bin/godot
+          mkdir -p "$HOME/.local/share/godot/export_templates/${version}.stable"
+          unzip -q /tmp/templates.tpz -d /tmp/templates
+          cp -a /tmp/templates/templates/. "$HOME/.local/share/godot/export_templates/${version}.stable/"
+          godot --version
+
+      - name: Import project assets
+        run: godot --headless --editor --path godot --import
+
+      - name: Export browser game
+        run: |
+          mkdir -p godot/build
+          godot --headless --path godot --export-release "Web" build/index.html
+
+      - name: Prepare Pages artifact
+        run: touch godot/build/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: godot/build
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
